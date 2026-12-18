@@ -1,0 +1,338 @@
+-- Tom Ford Collection SQL — curated sample catalog
+-- Fragrance names, launch years, concentrations, and published scent pyramids
+-- follow widely cited house / Fragrantica listings. Prices, ratings, wardrobe
+-- prices, and outfit pairings are CURATED SAMPLE DATA for SQL analytics only.
+-- They are not official Tom Ford retail prices or consumer scores.
+
+PRAGMA foreign_keys = ON;
+
+INSERT INTO collections (collection_id, name, category, launched_year, description) VALUES
+    (1, 'Private Blend', 'fragrance', 2007, 'Tom Ford''s laboratory line of unisex eaux de parfum, opened in 2007 with twelve scents.'),
+    (2, 'Signature',     'fragrance', 2006, 'The wider Tom Ford Beauty line, beginning with Black Orchid and later masculine pillars.'),
+    (3, 'Menswear',      'fashion',   2006, 'Named tailoring blocks, eveningwear, knitwear, and leather footwear.'),
+    (4, 'Eyewear',       'eyewear',   2006, 'Optical frames and sunglasses, including the Snowdon and Marko silhouettes.');
+
+INSERT INTO scent_families (family_id, name, description) VALUES
+    (1,  'Woody Amber',      'Dry woods wrapped in amber, vanilla, or tonka.'),
+    (2,  'Spicy Amber',      'Warm spice over tobacco, vanilla, or resin.'),
+    (3,  'Leather',          'Suede, raw leather, and smoky woods.'),
+    (4,  'Citrus Aromatic',  'Bright citrus lifted by herbs and neroli.'),
+    (5,  'Chypre',           'Dark florals over patchouli, moss, or oud.'),
+    (6,  'Musk',             'Soft suede, clean musk, and pale florals.'),
+    (7,  'Woody Aromatic',   'Coastal woods, herbs, and salt-air freshness.'),
+    (8,  'Solar Floral',     'White flowers warmed by coconut, amber, and sun.'),
+    (9,  'Floral Amber',     'Liqueured fruit and rose over a balsamic base.'),
+    (10, 'Fougere',          'Lavender, herbs, oakmoss, and a clean barbershop dry-down.'),
+    (11, 'Oriental Vanilla', 'Ripe fruit, spice, and a resinous vanilla base.'),
+    (12, 'Oriental Floral',  'Dark florals, spice, and gourmand depth.'),
+    (13, 'Woody Spicy',      'Vetiver, citrus, and dry spice.'),
+    (14, 'Oriental Woody',   'Powdered spice, iris, and a resinous wood base.'),
+    (15, 'Spicy Gourmand',   'Cardamom, kulfi, and sweet woods.');
+
+INSERT INTO fragrances (
+    fragrance_id, collection_id, family_id, name, launch_year, concentration,
+    gender_positioning, primary_season, occasion, sample_rating, tagline
+) VALUES
+    (1,  1, 1,  'Oud Wood',         2007, 'Eau de Parfum', 'unisex',            'fall',   'evening',   4.45, 'Rosewood, cardamom, and a tailored oud.'),
+    (2,  1, 2,  'Tobacco Vanille',  2007, 'Eau de Parfum', 'unisex',            'winter', 'evening',   4.52, 'Pipe tobacco, vanilla, and a members-club hush.'),
+    (3,  1, 3,  'Tuscan Leather',   2007, 'Eau de Parfum', 'unisex',            'fall',   'evening',   4.38, 'Raspberry, saffron, and black suede.'),
+    (4,  1, 4,  'Neroli Portofino', 2007, 'Eau de Parfum', 'unisex',            'summer', 'daytime',   4.05, 'Italian citrus, neroli, and a splash of amber.'),
+    (5,  1, 5,  'Noir de Noir',     2007, 'Eau de Parfum', 'unisex',            'winter', 'evening',   4.32, 'Saffron, black rose, truffle, and oud.'),
+    (6,  1, 6,  'White Suede',      2009, 'Eau de Parfum', 'feminine-leaning',  'spring', 'daytime',   4.13, 'Thyme, pale rose, and clean suede musk.'),
+    (7,  1, 5,  'Café Rose',        2012, 'Eau de Parfum', 'unisex',            'fall',   'evening',   4.04, 'Turkish rose steeped in coffee and incense.'),
+    (8,  1, 7,  'Costa Azzurra',    2014, 'Eau de Parfum', 'unisex',            'summer', 'daytime',   3.96, 'Driftwood, lemon, and salt-air woods.'),
+    (9,  1, 8,  'Soleil Blanc',     2016, 'Eau de Parfum', 'unisex',            'summer', 'daytime',   4.08, 'Tuberose, coconut, and private-island sun.'),
+    (10, 1, 9,  'Lost Cherry',      2018, 'Eau de Parfum', 'unisex',            'fall',   'evening',   4.18, 'Black cherry liqueur, almond, and tonka.'),
+    (11, 1, 10, 'Beau de Jour',     2019, 'Eau de Parfum', 'masculine-leaning', 'spring', 'office',    4.16, 'Lavender, oakmoss, and a modern fougere.'),
+    (12, 1, 11, 'Bitter Peach',     2020, 'Eau de Parfum', 'unisex',            'fall',   'evening',   3.72, 'Peach, blood orange, rum, and resin.'),
+    (13, 1, 1,  'Ébène Fumé',       2021, 'Eau de Parfum', 'unisex',            'fall',   'evening',   4.10, 'Palo santo, cade, leather, and smoked ebony.'),
+    (14, 2, 12, 'Black Orchid',     2006, 'Eau de Parfum', 'feminine-leaning',  'fall',   'evening',   4.12, 'Truffle, orchid, chocolate, and incense.'),
+    (15, 2, 13, 'Grey Vetiver',     2009, 'Eau de Parfum', 'masculine',         'spring', 'office',    4.28, 'Grapefruit, orris, and tailored vetiver.'),
+    (16, 2, 14, 'Noir',             2012, 'Eau de Parfum', 'masculine',         'fall',   'evening',   4.06, 'Violet, iris, spice, and dark amber.'),
+    (17, 2, 15, 'Noir Extreme',     2015, 'Eau de Parfum', 'masculine',         'winter', 'evening',   4.22, 'Cardamom, kulfi, rose, and vanilla woods.'),
+    (18, 2, 3,  'Ombré Leather',    2018, 'Eau de Parfum', 'unisex',            'fall',   'weekend',   4.31, 'Cardamom, jasmine sambac, and black leather.');
+
+-- Shared note dictionary. Names follow published pyramids; a few synonyms
+-- (Agarwood (Oud), Jasmine Sambac) stay distinct so overlap queries stay honest.
+INSERT INTO scent_notes (note_id, name, note_family) VALUES
+    (1,  'Agarwood (Oud)',        'wood'),
+    (2,  'Brazilian Rosewood',    'wood'),
+    (3,  'Cardamom',              'spice'),
+    (4,  'Sandalwood',            'wood'),
+    (5,  'Sichuan Pepper',        'spice'),
+    (6,  'Vanilla',               'gourmand'),
+    (7,  'Vetiver',               'wood'),
+    (8,  'Tonka Bean',            'gourmand'),
+    (9,  'Amber',                 'amber'),
+    (10, 'Tobacco Leaf',          'aromatic'),
+    (11, 'Spicy Notes',           'spice'),
+    (12, 'Cacao',                 'gourmand'),
+    (13, 'Tobacco Blossom',       'floral'),
+    (14, 'Dried Fruits',          'fruit'),
+    (15, 'Woody Notes',           'wood'),
+    (16, 'Raspberry',             'fruit'),
+    (17, 'Saffron',               'spice'),
+    (18, 'Thyme',                 'aromatic'),
+    (19, 'Olibanum',              'resin'),
+    (20, 'Jasmine',               'floral'),
+    (21, 'Leather',               'leather'),
+    (22, 'Suede',                 'leather'),
+    (23, 'Bergamot',              'citrus'),
+    (24, 'Mandarin Orange',       'citrus'),
+    (25, 'Lemon',                 'citrus'),
+    (26, 'Bitter Orange',         'citrus'),
+    (27, 'Lavender',              'aromatic'),
+    (28, 'Rosemary',              'aromatic'),
+    (29, 'Myrtle',                'aromatic'),
+    (30, 'African Orange Flower', 'floral'),
+    (31, 'Neroli',                'floral'),
+    (32, 'Pittosporum',           'floral'),
+    (33, 'Ambrette',              'musk'),
+    (34, 'Angelica',              'aromatic'),
+    (35, 'Black Rose',            'floral'),
+    (36, 'Truffle',               'gourmand'),
+    (37, 'Floral Notes',          'floral'),
+    (38, 'Patchouli',             'wood'),
+    (39, 'Oakmoss',               'green'),
+    (40, 'Tea',                   'aromatic'),
+    (41, 'Lily-of-the-Valley',    'floral'),
+    (42, 'Rose',                  'floral'),
+    (43, 'Musk',                  'musk'),
+    (44, 'May Rose',              'floral'),
+    (45, 'Black Pepper',          'spice'),
+    (46, 'Turkish Rose',          'floral'),
+    (47, 'Bulgarian Rose',        'floral'),
+    (48, 'Coffee',                'gourmand'),
+    (49, 'Incense',               'smoke'),
+    (50, 'Driftwood',             'wood'),
+    (51, 'Seaweed',               'aquatic'),
+    (52, 'Celery Seeds',          'spice'),
+    (53, 'Juniper',               'aromatic'),
+    (54, 'Yellow Mandarin',       'citrus'),
+    (55, 'Artemisia',             'aromatic'),
+    (56, 'Oak',                   'wood'),
+    (57, 'Mastic',                'resin'),
+    (58, 'Pistachio',             'gourmand'),
+    (59, 'Pink Pepper',           'spice'),
+    (60, 'Tuberose',              'floral'),
+    (61, 'Ylang-Ylang',           'floral'),
+    (62, 'Coconut',               'gourmand'),
+    (63, 'Benzoin',               'resin'),
+    (64, 'Bitter Almond',         'gourmand'),
+    (65, 'Black Cherry',          'fruit'),
+    (66, 'Cherry Liqueur',        'fruit'),
+    (67, 'Sour Cherry',           'fruit'),
+    (68, 'Plum',                  'fruit'),
+    (69, 'Jasmine Sambac',        'floral'),
+    (70, 'Cinnamon',              'spice'),
+    (71, 'Peru Balsam',           'resin'),
+    (72, 'Cloves',                'spice'),
+    (73, 'Cedar',                 'wood'),
+    (74, 'Lavender Extract',      'aromatic'),
+    (75, 'Mint',                  'aromatic'),
+    (76, 'Basil',                 'aromatic'),
+    (77, 'Geranium',              'floral'),
+    (78, 'Peach',                 'fruit'),
+    (79, 'Blood Orange',          'citrus'),
+    (80, 'Heliotrope',            'floral'),
+    (81, 'Rum',                   'gourmand'),
+    (82, 'Cognac',                'gourmand'),
+    (83, 'Davana',                'aromatic'),
+    (84, 'Cashmeran',             'wood'),
+    (85, 'Labdanum',              'resin'),
+    (86, 'Styrax',                'resin'),
+    (87, 'Palo Santo',            'wood'),
+    (88, 'Violet Leaf',           'green'),
+    (89, 'Cade Oil',              'smoke'),
+    (90, 'Papyrus',               'wood'),
+    (91, 'Resins',                'resin'),
+    (92, 'Ebony',                 'wood'),
+    (93, 'Guaiac Wood',           'wood'),
+    (94, 'Gardenia',              'floral'),
+    (95, 'Black Currant',         'fruit'),
+    (96, 'Orchid',                'floral'),
+    (97, 'Spices',                'spice'),
+    (98, 'Fruity Notes',          'fruit'),
+    (99, 'Lotus',                 'floral'),
+    (100,'Mexican Chocolate',     'gourmand'),
+    (101,'White Musk',            'musk'),
+    (102,'Grapefruit',            'citrus'),
+    (103,'Orange Blossom',        'floral'),
+    (104,'Sage',                  'aromatic'),
+    (105,'Nutmeg',                'spice'),
+    (106,'Orris Root',            'floral'),
+    (107,'Pimento',               'spice'),
+    (108,'Violet',                'floral'),
+    (109,'Caraway',               'spice'),
+    (110,'Verbena',               'citrus'),
+    (111,'Tuscan Iris',           'floral'),
+    (112,'Clary Sage',            'aromatic'),
+    (113,'Civet',                 'musk'),
+    (114,'Opoponax',              'resin'),
+    (115,'Kulfi',                 'gourmand'),
+    (116,'Moss',                  'green');
+
+INSERT INTO fragrance_notes (fragrance_id, note_id, pyramid_layer) VALUES
+    -- Oud Wood
+    (1, 2, 'top'), (1, 3, 'top'), (1, 5, 'top'),
+    (1, 1, 'heart'), (1, 4, 'heart'), (1, 7, 'heart'),
+    (1, 8, 'base'), (1, 6, 'base'), (1, 9, 'base'),
+    -- Tobacco Vanille
+    (2, 10, 'top'), (2, 11, 'top'),
+    (2, 6, 'heart'), (2, 12, 'heart'), (2, 8, 'heart'), (2, 13, 'heart'),
+    (2, 14, 'base'), (2, 15, 'base'),
+    -- Tuscan Leather
+    (3, 16, 'top'), (3, 17, 'top'), (3, 18, 'top'),
+    (3, 19, 'heart'), (3, 20, 'heart'),
+    (3, 21, 'base'), (3, 22, 'base'), (3, 15, 'base'), (3, 9, 'base'),
+    -- Neroli Portofino
+    (4, 23, 'top'), (4, 24, 'top'), (4, 25, 'top'), (4, 26, 'top'), (4, 27, 'top'), (4, 28, 'top'), (4, 29, 'top'),
+    (4, 30, 'heart'), (4, 31, 'heart'), (4, 20, 'heart'), (4, 32, 'heart'),
+    (4, 9, 'base'), (4, 33, 'base'), (4, 34, 'base'),
+    -- Noir de Noir
+    (5, 17, 'top'),
+    (5, 35, 'heart'), (5, 36, 'heart'), (5, 37, 'heart'),
+    (5, 38, 'base'), (5, 6, 'base'), (5, 1, 'base'), (5, 39, 'base'),
+    -- White Suede
+    (6, 18, 'top'), (6, 40, 'top'),
+    (6, 41, 'heart'), (6, 17, 'heart'), (6, 42, 'heart'),
+    (6, 22, 'base'), (6, 43, 'base'), (6, 4, 'base'), (6, 19, 'base'), (6, 9, 'base'),
+    -- Café Rose
+    (7, 44, 'top'), (7, 17, 'top'), (7, 45, 'top'),
+    (7, 46, 'heart'), (7, 47, 'heart'), (7, 48, 'heart'),
+    (7, 38, 'base'), (7, 49, 'base'), (7, 4, 'base'), (7, 9, 'base'),
+    -- Costa Azzurra (2014 Private Blend pyramid)
+    (8, 50, 'top'), (8, 51, 'top'), (8, 1, 'top'), (8, 52, 'top'), (8, 33, 'top'), (8, 3, 'top'),
+    (8, 25, 'heart'), (8, 27, 'heart'), (8, 53, 'heart'), (8, 54, 'heart'), (8, 55, 'heart'), (8, 29, 'heart'),
+    (8, 7, 'base'), (8, 56, 'base'), (8, 19, 'base'), (8, 57, 'base'), (8, 49, 'base'), (8, 6, 'base'),
+    -- Soleil Blanc
+    (9, 58, 'top'), (9, 23, 'top'), (9, 3, 'top'), (9, 59, 'top'),
+    (9, 60, 'heart'), (9, 61, 'heart'), (9, 20, 'heart'),
+    (9, 62, 'base'), (9, 9, 'base'), (9, 8, 'base'), (9, 63, 'base'),
+    -- Lost Cherry
+    (10, 64, 'top'), (10, 65, 'top'), (10, 66, 'top'),
+    (10, 67, 'heart'), (10, 68, 'heart'), (10, 46, 'heart'), (10, 69, 'heart'),
+    (10, 6, 'base'), (10, 8, 'base'), (10, 70, 'base'), (10, 71, 'base'), (10, 4, 'base'),
+    (10, 63, 'base'), (10, 72, 'base'), (10, 73, 'base'), (10, 38, 'base'), (10, 7, 'base'),
+    -- Beau de Jour
+    (11, 74, 'top'), (11, 27, 'top'),
+    (11, 39, 'heart'), (11, 28, 'heart'), (11, 75, 'heart'), (11, 76, 'heart'), (11, 77, 'heart'),
+    (11, 38, 'base'), (11, 9, 'base'),
+    -- Bitter Peach
+    (12, 78, 'top'), (12, 79, 'top'), (12, 3, 'top'), (12, 80, 'top'),
+    (12, 81, 'heart'), (12, 82, 'heart'), (12, 83, 'heart'), (12, 20, 'heart'),
+    (12, 6, 'base'), (12, 38, 'base'), (12, 8, 'base'), (12, 4, 'base'), (12, 63, 'base'),
+    (12, 84, 'base'), (12, 85, 'base'), (12, 86, 'base'), (12, 7, 'base'),
+    -- Ébène Fumé
+    (13, 49, 'top'), (13, 87, 'top'), (13, 45, 'top'), (13, 88, 'top'),
+    (13, 21, 'heart'), (13, 85, 'heart'), (13, 89, 'heart'), (13, 90, 'heart'), (13, 42, 'heart'),
+    (13, 91, 'base'), (13, 92, 'base'), (13, 93, 'base'),
+    -- Black Orchid
+    (14, 36, 'top'), (14, 94, 'top'), (14, 95, 'top'), (14, 61, 'top'), (14, 20, 'top'), (14, 23, 'top'), (14, 24, 'top'), (14, 25, 'top'),
+    (14, 96, 'heart'), (14, 97, 'heart'), (14, 94, 'heart'), (14, 98, 'heart'), (14, 61, 'heart'), (14, 20, 'heart'), (14, 99, 'heart'),
+    (14, 100, 'base'), (14, 38, 'base'), (14, 6, 'base'), (14, 49, 'base'), (14, 9, 'base'), (14, 4, 'base'), (14, 7, 'base'), (14, 101, 'base'),
+    -- Grey Vetiver
+    (15, 102, 'top'), (15, 103, 'top'), (15, 104, 'top'),
+    (15, 105, 'heart'), (15, 106, 'heart'), (15, 107, 'heart'),
+    (15, 7, 'base'), (15, 15, 'base'), (15, 39, 'base'), (15, 9, 'base'),
+    -- Noir
+    (16, 108, 'top'), (16, 59, 'top'), (16, 109, 'top'), (16, 23, 'top'), (16, 110, 'top'),
+    (16, 111, 'heart'), (16, 47, 'heart'), (16, 45, 'heart'), (16, 105, 'heart'), (16, 77, 'heart'), (16, 112, 'heart'),
+    (16, 38, 'base'), (16, 9, 'base'), (16, 6, 'base'), (16, 21, 'base'), (16, 113, 'base'),
+    (16, 114, 'base'), (16, 63, 'base'), (16, 7, 'base'), (16, 86, 'base'),
+    -- Noir Extreme
+    (17, 3, 'top'), (17, 105, 'top'), (17, 17, 'top'), (17, 24, 'top'), (17, 31, 'top'),
+    (17, 115, 'heart'), (17, 42, 'heart'), (17, 20, 'heart'), (17, 57, 'heart'), (17, 103, 'heart'),
+    (17, 6, 'base'), (17, 9, 'base'), (17, 15, 'base'), (17, 4, 'base'),
+    -- Ombré Leather
+    (18, 3, 'top'),
+    (18, 21, 'heart'), (18, 69, 'heart'),
+    (18, 9, 'base'), (18, 116, 'base'), (18, 38, 'base');
+
+-- Sample bottle ladder. Private Blend uses a richer size run; Signature uses
+-- the more common 50 / 100 / 150 ml ladder. Prices are sample USD only.
+INSERT INTO bottle_sizes (bottle_id, fragrance_id, volume_ml, sample_price_usd) VALUES
+    (1,  1,  10,  88), (2,  1,  30, 215), (3,  1,  50, 395), (4,  1, 100, 495), (5,  1, 250, 845),
+    (6,  2,  10,  88), (7,  2,  30, 215), (8,  2,  50, 395), (9,  2, 100, 495), (10, 2, 250, 845),
+    (11, 3,  10,  88), (12, 3,  30, 215), (13, 3,  50, 395), (14, 3, 100, 495), (15, 3, 250, 845),
+    (16, 4,  10,  82), (17, 4,  30, 198), (18, 4,  50, 365), (19, 4, 100, 455), (20, 4, 250, 790),
+    (21, 5,  10,  88), (22, 5,  30, 215), (23, 5,  50, 395), (24, 5, 100, 495), (25, 5, 250, 845),
+    (26, 6,  30, 198), (27, 6,  50, 365), (28, 6, 100, 455),
+    (29, 7,  10,  88), (30, 7,  30, 215), (31, 7,  50, 395), (32, 7, 100, 495),
+    (33, 8,  10,  82), (34, 8,  30, 198), (35, 8,  50, 365), (36, 8, 100, 455),
+    (37, 9,  10,  92), (38, 9,  30, 225), (39, 9,  50, 410), (40, 9, 100, 520), (41, 9, 250, 875),
+    (42, 10, 10,  92), (43, 10, 30, 225), (44, 10, 50, 410), (45, 10,100, 520), (46, 10,250, 875),
+    (47, 11, 10,  88), (48, 11, 30, 215), (49, 11, 50, 395), (50, 11,100, 495),
+    (51, 12, 10,  92), (52, 12, 30, 225), (53, 12, 50, 410), (54, 12,100, 520), (55, 12,250, 875),
+    (56, 13, 10,  95), (57, 13, 30, 235), (58, 13, 50, 425), (59, 13,100, 540),
+    (60, 14, 50, 168), (61, 14,100, 228), (62, 14,150, 278),
+    (63, 15, 50, 155), (64, 15,100, 210), (65, 15,150, 255),
+    (66, 16, 50, 158), (67, 16,100, 215), (68, 16,150, 260),
+    (69, 17, 50, 165), (70, 17,100, 225), (71, 17,150, 272),
+    (72, 18, 50, 162), (73, 18,100, 220), (74, 18,150, 268);
+
+INSERT INTO wardrobe_categories (category_id, name) VALUES
+    (1, 'Suit'),
+    (2, 'Tuxedo'),
+    (3, 'Knitwear'),
+    (4, 'Shirt'),
+    (5, 'Outerwear'),
+    (6, 'Footwear'),
+    (7, 'Sunglasses'),
+    (8, 'Optical');
+
+INSERT INTO wardrobe_pieces (
+    piece_id, collection_id, category_id, name, material, colorway,
+    primary_season, occasion, sample_price_usd
+) VALUES
+    (1,  3, 1, 'O''Connor navy wool suit',          'Wool',              'Navy',           'all-season', 'office',    4990),
+    (2,  3, 2, 'Shelton wool-mohair tuxedo',        'Wool mohair',       'Black',          'all-season', 'black-tie', 7450),
+    (3,  3, 1, 'Windsor charcoal flannel suit',     'Wool flannel',      'Charcoal',       'winter',     'office',    5290),
+    (4,  3, 3, 'Cashmere turtleneck',               'Cashmere',          'Black',          'winter',     'evening',   1490),
+    (5,  3, 6, 'Leather Chelsea boots',             'Calf leather',      'Black',          'fall',       'evening',   1690),
+    (6,  3, 5, 'Cashmere overcoat',                 'Cashmere',          'Camel',          'winter',     'evening',   5990),
+    (7,  3, 4, 'White poplin evening shirt',        'Cotton poplin',     'White',          'all-season', 'black-tie',  590),
+    (8,  3, 4, 'Silk-cotton polo',                  'Silk-cotton',       'Ivory',          'summer',     'daytime',    790),
+    (9,  3, 6, 'Suede loafers',                     'Suede',             'Chocolate',      'summer',     'daytime',   1290),
+    (10, 4, 7, 'Snowdon FT0237 sunglasses',         'Acetate',           'Dark Havana',    'all-season', 'weekend',    445),
+    (11, 4, 7, 'Marko aviator sunglasses',          'Metal',             'Gold / Green',   'summer',     'daytime',    425),
+    (12, 4, 8, 'Soft-square optical frames',        'Acetate',           'Black',          'all-season', 'office',     395);
+
+INSERT INTO looks (look_id, name, season, occasion, description) VALUES
+    (1,  'Winter black-tie',        'winter', 'black-tie', 'Shelton tuxedo, poplin shirt, and a quiet optical frame.'),
+    (2,  'Autumn leather weekend',  'fall',   'weekend',   'Cashmere turtleneck, Chelsea boots, and Havana Snowdons.'),
+    (3,  'Boardroom flannel',       'winter', 'office',    'Windsor charcoal suit with a clean vetiver signature.'),
+    (4,  'Riviera afternoon',       'summer', 'daytime',   'Silk-cotton polo, suede loafers, and gold Marko aviators.'),
+    (5,  'Gallery opening',         'fall',   'evening',   'O''Connor navy suit cut close, rose and coffee in the air.'),
+    (6,  'Overcoat night walk',     'winter', 'evening',   'Camel cashmere coat over black cashmere and Chelsea boots.'),
+    (7,  'Summer terrace',          'summer', 'daytime',   'Ivory polo and aviators for a long lunch in the sun.'),
+    (8,  'Cherry date night',       'fall',   'evening',   'O''Connor tailoring with a dark-red gourmand trail.'),
+    (9,  'Coastal drive',           'summer', 'weekend',   'Loafers, Snowdons, and salt-air woods for an open road.'),
+    (10, 'Spring barbershop',       'spring', 'office',    'Windsor tailoring eased into a lavender fougere.');
+
+INSERT INTO look_pieces (look_id, piece_id) VALUES
+    (1, 2), (1, 7), (1, 12),
+    (2, 4), (2, 5), (2, 10),
+    (3, 3), (3, 12),
+    (4, 8), (4, 9), (4, 11),
+    (5, 1), (5, 7), (5, 12),
+    (6, 6), (6, 4), (6, 5),
+    (7, 8), (7, 11),
+    (8, 1), (8, 5),
+    (9, 9), (9, 10),
+    (10, 3), (10, 12);
+
+INSERT INTO look_fragrances (look_id, fragrance_id, pairing_note) VALUES
+    (1,  2,  'Tobacco Vanille sits in the same register as mohair and candlelit rooms.'),
+    (1,  17, 'Noir Extreme is the Signature alternative when the night wants more sweetness.'),
+    (2,  18, 'Ombré Leather echoes the Chelsea boot without competing with cashmere.'),
+    (2,  3,  'Tuscan Leather is the Private Blend step-up for the same silhouette.'),
+    (3,  15, 'Grey Vetiver was built for navy, flannel, and a closed office door.'),
+    (4,  4,  'Neroli Portofino is the citrus cologne reading of an Italian afternoon.'),
+    (5,  7,  'Café Rose matches gallery lighting: floral, bitter, and slightly smoky.'),
+    (6,  1,  'Oud Wood is the tailored wood that belongs under a camel coat.'),
+    (6,  13, 'Ébène Fumé adds smoke if the walk runs later than planned.'),
+    (7,  9,  'Soleil Blanc is solar white florals for a terrace that never quite cools.'),
+    (8,  10, 'Lost Cherry is the evening gourmand for close tailoring.'),
+    (9,  8,  'Costa Azzurra is driftwood and lemon for a coastal weekend.'),
+    (10, 11, 'Beau de Jour keeps the fougere clean enough for a spring office.');

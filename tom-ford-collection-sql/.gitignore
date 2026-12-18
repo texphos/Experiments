@@ -1,0 +1,7 @@
+# Generated SQLite databases — rebuild from schema.sql and seed.sql
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
